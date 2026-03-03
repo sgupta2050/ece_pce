@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE Department — Poornima College of Engineering, Jaipur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0b0f1a;
+  --surface: #111827;
+  --raised:  #1a2235;
+  --teal:    #00d4b8;
+  --teal2:   #00a896;
+  --amber:   #f5a623;
+  --amber2:  #e8922a;
+  --slate:   #6b7fa3;
+  --light:   #c8d4ec;
+  --white:   #eef2fc;
+  --line:    rgba(0,212,184,0.12);
+  --glow:    0 0 40px rgba(0,212,184,0.15);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Spectral', Georgia, serif;
+  background: var(--bg);
+  color: var(--light);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal2); border-radius: 2px; }
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  padding: 8px 64px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--slate);
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.topbar a { color: var(--teal); text-decoration: none; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: rgba(11,15,26,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-mark svg { width: 100%; height: 100%; }
+
+.nav-name { font-family: 'Syne', sans-serif; }
+.nav-name .dept { font-size: 0.95rem; font-weight: 700; color: var(--white); letter-spacing: 0.02em; }
+.nav-name .college { font-size: 0.68rem; color: var(--slate); letter-spacing: 0.12em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--teal); background: rgba(0,212,184,0.06); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0 64px;
+}
+
+/* Animated signal grid */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,184,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,184,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-drift 20s linear infinite;
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+
+/* Glowing orb */
+.hero-orb {
+  position: absolute;
+  top: 20%;
+  right: 8%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(0,212,184,0.12) 0%, rgba(0,168,150,0.05) 45%, transparent 70%);
+  border-radius: 50%;
+  animation: orb-breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.hero-orb2 {
+  position: absolute;
+  bottom: 10%;
+  left: 5%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: orb-breathe 9s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding-top: 120px;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--teal);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; display: block; width: 36px; height: 1px; background: var(--teal); }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 5.5vw, 5.2rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+
+.hero h1 .accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--teal);
+  font-style: italic;
+  font-family: 'Spectral', serif;
+}
+
+.hero h1 .amber { color: var(--amber); }
+
+.hero-body {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--slate);
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.cta-row { display: flex; gap: 16px; align-items: center; }
+
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal);
+  color: var(--bg);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.25s;
+  box-shadow: 0 8px 32px rgba(0,212,184,0.25);
+}
+.btn-teal:hover { background: #00ffe8; box-shadow: 0 12px 40px rgba(0,212,184,0.4); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--light);
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 2px;
+  transition: all 0.25s;
+}
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Right side — waveform visual */
+.hero-visual {
+  position: relative;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waveform-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+/* Floating stat cards */
+.stat-float {
+  position: absolute;
+  background: rgba(26,34,53,0.9);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 24px;
+  box-shadow: var(--glow);
+}
+
+.stat-float:nth-child(2) { top: 8%; left: 5%; }
+.stat-float:nth-child(3) { bottom: 15%; right: 5%; }
+.stat-float:nth-child(4) { top: 42%; left: -2%; }
+
+.sfn {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sfn.amber { color: var(--amber); }
+.sfl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--slate);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Scroll band */
+.hero-scrollband {
+  position: relative;
+  z-index: 2;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 0;
+}
+
+.scrollband-item {
+  flex: 1;
+  padding: 0 40px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.scrollband-item:last-child { border-right: none; }
+
+.scrollband-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(0,212,184,0.1);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.scrollband-text .sbt {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.scrollband-text .sbs {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--slate);
+  letter-spacing: 0.08em;
+}
+
+/* ─── SECTION SYSTEM ─── */
+section { padding: 100px 64px; }
+.section-light { background: var(--surface); }
+.section-raised { background: var(--raised); }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before { content: '//'; color: var(--teal2); margin-right: 2px; }
+
+.section-h {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  letter-spacing: -0.03em;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 64px;
+  font-weight: 300;
+}
+
+/* ─── ABOUT SPLIT ─── */
+.about-wrap {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #8a9ab8;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.kv-item {
+  padding: 14px 18px;
+  background: var(--raised);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 4px 4px 0;
+}
+.kv-item.amber { border-left-color: var(--amber); }
+
+.kv-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--slate);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.kv-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.about-right { position: sticky; top: 100px; }
+
+.info-card {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.info-card-head {
+  padding: 16px 24px;
+  background: rgba(0,212,184,0.06);
+  border-bottom: 1px solid var(--line);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-card-body { padding: 20px 24px; }
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  color: #8a9ab8;
+  line-height: 1.5;
+}
+.info-row:last-child { margin-bottom: 0; }
+.info-row .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* ─── PROGRAMS ─── */
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.prog-card {
+  background: var(--surface);
+  padding: 44px 36px;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+
+.prog-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.prog-card:hover { background: rgba(0,212,184,0.04); }
+.prog-card:hover::before { transform: scaleX(1); }
+
+.prog-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(0,212,184,0.08);
+  line-height: 1;
+  margin-bottom: 16px;
+  letter-spacing: -0.05em;
+}
+
+.prog-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.prog-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.prog-card p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.prog-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 4px 10px;
+  background: rgba(0,212,184,0.08);
+  border: 1px solid rgba(0,212,184,0.15);
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--teal2);
+  letter-spacing: 0.06em;
+}
+
+.chip.amber {
+  background: rgba(245,166,35,0.08);
+  border-color: rgba(245,166,35,0.2);
+  color: var(--amber2);
+}
+
+/* ─── HOD ─── */
+.hod-wrap {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hod-card {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+}
+
+.hod-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  background: var(--surface);
+  border: 2px solid rgba(0,212,184,0.3);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px rgba(0,212,184,0.05);
+}
+
+.hod-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hod-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, transparent 65%, rgba(17,24,39,0.3) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hod-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.hod-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hod-quals {
+  font-size: 0.82rem;
+  color: var(--slate);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.badge-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge-item {
+  padding: 8px 14px;
+  background: rgba(0,212,184,0.06);
+  border: 1px solid rgba(0,212,184,0.12);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--teal2);
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+.badge-item.amber {
+  background: rgba(245,166,35,0.06);
+  border-color: rgba(245,166,35,0.15);
+  color: var(--amber2);
+}
+
+.hod-message blockquote {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1.65rem;
+  font-weight: 300;
+  color: var(--teal);
+  line-height: 1.5;
+  margin-bottom: 32px;
+  position: relative;
+  padding-left: 28px;
+}
+
+.hod-message blockquote::before {
+  content: '"';
+  font-size: 5rem;
+  color: rgba(0,212,184,0.12);
+  position: absolute;
+  left: -8px;
+  top: -20px;
+  font-family: 'Spectral', serif;
+  line-height: 1;
+}
+
+.hod-message p {
+  font-size: 1rem;
+  color: var(--slate);
+  line-height: 1.9;
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+
+.metric-row {
+  display: flex;
+  gap: 36px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.metric-n {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-n.amber { color: var(--amber); }
+.metric-l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--slate);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ─── RESEARCH ─── */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.res-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 36px 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.res-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--teal2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.res-card:hover { border-color: var(--line); transform: translateY(-4px); box-shadow: var(--glow); }
+.res-card:hover::after { transform: scaleX(1); }
+
+.res-icon {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.res-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.res-card p {
+  font-size: 0.88rem;
+  color: var(--slate);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.res-pub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--teal2);
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ─── LABS ─── */
+.labs-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.lab-card {
+  background: var(--raised);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+}
+
+.lab-card:hover {
+  border-color: rgba(0,212,184,0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.lab-ico {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.lab-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.lab-card p {
+  font-size: 0.82rem;
+  color: var(--slate);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.lab-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--teal2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(0,212,184,0.06);
+  border: 1px solid rgba(0,212,184,0.12);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ─── PUBLICATIONS ─── */
+.pub-table { width: 100%; border-collapse: collapse; }
+
+.pub-table thead tr {
+  border-bottom: 1px solid rgba(0,212,184,0.2);
+}
+
+.pub-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--teal);
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.pub-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.2s;
+}
+
+.pub-table tbody tr:hover { background: rgba(0,212,184,0.03); }
+
+.pub-table td {
+  padding: 20px 16px;
+  vertical-align: top;
+}
+
+.pub-journal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-ieee { background: rgba(0,100,200,0.15); color: #60a5fa; border: 1px solid rgba(0,100,200,0.25); }
+.badge-mdpi { background: rgba(0,212,184,0.1); color: var(--teal2); border: 1px solid var(--line); }
+.badge-springer { background: rgba(245,166,35,0.1); color: var(--amber2); border: 1px solid rgba(245,166,35,0.2); }
+.badge-elsevier { background: rgba(255,80,80,0.1); color: #f87171; border: 1px solid rgba(255,80,80,0.2); }
+.badge-award { background: rgba(245,166,35,0.15); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+
+.pub-title-text {
+  font-size: 0.92rem;
+  color: var(--light);
+  line-height: 1.5;
+  font-family: 'Spectral', serif;
+  font-weight: 400;
+}
+
+.pub-authors-text {
+  font-size: 0.78rem;
+  color: var(--slate);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+.pub-year-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: rgba(0,212,184,0.4);
+}
+
+/* ─── NEWS ─── */
+.news-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.news-main {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.news-main-img {
+  height: 220px;
+  background: linear-gradient(135deg, #0a1628 0%, #0d2040 50%, #0f2d1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.news-main-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,184,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,184,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.news-main-body { padding: 32px; }
+.news-date-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.news-main h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.news-main p { font-size: 0.9rem; color: var(--slate); line-height: 1.7; font-weight: 300; }
+
+.news-stack { display: flex; flex-direction: column; gap: 12px; }
+
+.news-item {
+  background: var(--raised);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.news-item:hover { border-color: var(--line); }
+.news-item h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 6px; line-height: 1.3; }
+.news-item p { font-size: 0.82rem; color: var(--slate); line-height: 1.6; font-weight: 300; }
+
+/* ─── CONTACT ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.contact-panel {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 40px;
+}
+
+.contact-panel h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cinfo-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.cinfo-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(0,212,184,0.08);
+  border: 1px solid rgba(0,212,184,0.15);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.cinfo-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--slate);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.cinfo-val {
+  font-size: 0.9rem;
+  color: var(--light);
+  line-height: 1.5;
+}
+
+.cinfo-val a { color: var(--teal); text-decoration: none; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #060b14;
+  border-top: 1px solid var(--line);
+  padding: 64px 64px 32px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .fbrand-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.footer-brand .fbrand-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--slate);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-brand p { font-size: 0.88rem; color: var(--slate); line-height: 1.7; font-weight: 300; max-width: 280px; }
+
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 0.88rem;
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-family: 'Spectral', serif;
+}
+.footer-col ul li a:hover { color: var(--teal); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.06em;
+}
+
+/* ─── SIGNAL LINE ─── */
+.signal-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--teal) 30%, var(--teal2) 50%, var(--teal) 70%, transparent 100%);
+  opacity: 0.3;
+}
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  background: rgba(0,212,184,0.06);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.ticker-inner {
+  display: flex;
+  gap: 80px;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--teal2);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ticker-sep {
+  color: rgba(0,212,184,0.3);
+}
+
+/* ─── FACULTY ─── */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.faculty-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 28px 22px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.faculty-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--teal2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.faculty-card.always-top::before { transform: scaleX(1); }
+.faculty-card:hover { border-color: var(--line); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+.faculty-card:hover::before { transform: scaleX(1); }
+.fc-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy, #0f2554), var(--raised));
+  border: 1.5px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.fc-desig {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 5px;
+}
+.fc-desig.prof   { color: var(--amber); }
+.fc-desig.assoc  { color: var(--teal); }
+.fc-desig.asst   { color: #a78bfa; }
+.fc-desig.tech   { color: var(--slate); }
+.fc-name {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.97rem;
+  color: var(--white); line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.01em;
+}
+.fc-email {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+  color: var(--slate); margin-bottom: 14px; word-break: break-all; letter-spacing: 0.02em;
+}
+.fc-email a { color: var(--teal2); text-decoration: none; }
+.fc-email a:hover { color: var(--teal); }
+.fc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.fc-tag {
+  padding: 3px 9px; border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.59rem;
+  letter-spacing: 0.04em; line-height: 1.5;
+}
+.fc-tag.teal  { background: rgba(0,212,184,0.07); border: 1px solid rgba(0,212,184,0.15); color: var(--teal2); }
+.fc-tag.amber { background: rgba(245,166,35,0.07); border: 1px solid rgba(245,166,35,0.18); color: var(--amber2); }
+.fc-tag.purp  { background: rgba(167,139,250,0.07); border: 1px solid rgba(167,139,250,0.18); color: #a78bfa; }
+.fc-tag.blue  { background: rgba(96,165,250,0.07); border: 1px solid rgba(96,165,250,0.18); color: #60a5fa; }
+.staff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 560px; }
+.staff-card {
+  background: var(--raised); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 6px; padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.staff-ico {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(107,127,163,0.08); border: 1px solid rgba(107,127,163,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.staff-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--light); margin-bottom: 2px; }
+.staff-role { font-family: 'JetBrains Mono', monospace; font-size: 0.59rem; color: var(--slate); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 1100px) { .faculty-grid { grid-template-columns: repeat(2, 1fr); } .staff-grid { grid-template-columns: 1fr; max-width: 100%; } }
+@media (max-width: 700px)  { .faculty-grid { grid-template-columns: 1fr; } }
+
+/* ─── FADE IN ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.shown { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  section { padding: 80px 40px; }
+  nav { padding: 0 40px; }
+  .topbar { padding: 8px 40px; }
+  .hero { padding: 0 40px; }
+  .hero-content { grid-template-columns: 1fr; gap: 0; }
+  .hero-visual { display: none; }
+  .about-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .about-right { position: static; }
+  .prog-grid { grid-template-columns: 1fr 1fr; }
+  .research-grid { grid-template-columns: 1fr 1fr; }
+  .labs-wrap { grid-template-columns: repeat(2, 1fr); }
+  .hod-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  footer { padding: 60px 40px 32px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 700px) {
+  section { padding: 60px 24px; }
+  .hero { padding: 0 24px; }
+  .prog-grid { grid-template-columns: 1fr; }
+  .research-grid { grid-template-columns: 1fr; }
+  .labs-wrap { grid-template-columns: 1fr 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr; }
+  footer { padding: 40px 24px 24px; }
+  .hero-scrollband { flex-direction: column; }
+  .scrollband-item { border-right: none; border-bottom: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>Poornima College of Engineering · Jaipur, Rajasthan · AICTE Approved · NAAC Accredited · RTU Affiliated</span>
+  <span>📧 <a href="mailto:hodec.pce@poornima.org">hodec.pce@poornima.org</a> &nbsp;·&nbsp; 📞 +91-98874-48137</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="pce_logo.png" alt="Poornima College of Engineering" style="height:48px;width:auto;object-fit:contain;filter:brightness(1.05);">
+    <div class="nav-name" style="border-left:1px solid rgba(255,255,255,0.08);padding-left:16px;margin-left:4px;">
+      <div class="dept">ECE Department</div>
+      <div class="college">Electronics &amp; Communication Engineering</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#hod">Leadership</a></li>
+    <li><a href="#faculty">Faculty</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-left reveal">
+      <div class="hero-tag">Dept. of Electronics &amp; Communication Engineering</div>
+      <h1>
+        Engineering<br>
+        the <span class="accent">Signal.</span><br>
+        Designing the <span class="amber">Future.</span>
+      </h1>
+      <p class="hero-body">
+        At the forefront of wireless systems, embedded intelligence, quantum computing, and AI-driven robotics — the ECE Department at Poornima College of Engineering shapes engineers who build what comes next.
+      </p>
+      <div class="cta-row">
+        <a href="#programs" class="btn-teal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Explore Programs
+        </a>
+        <a href="#research" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Our Research
+        </a>
+      </div>
+    </div>
+
+    <!-- Animated waveform + stat cards -->
+    <div class="hero-visual reveal delay-2">
+      <svg class="waveform-svg" viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- Concentric circles -->
+        <circle cx="240" cy="210" r="180" stroke="rgba(0,212,184,0.06)" stroke-width="1" fill="none"/>
+        <circle cx="240" cy="210" r="140" stroke="rgba(0,212,184,0.09)" stroke-width="1" fill="none"/>
+        <circle cx="240" cy="210" r="100" stroke="rgba(0,212,184,0.12)" stroke-width="1" fill="none"/>
+        <circle cx="240" cy="210" r="60" stroke="rgba(0,212,184,0.18)" stroke-width="1" fill="none"/>
+        <!-- Central core -->
+        <circle cx="240" cy="210" r="28" fill="rgba(0,212,184,0.08)" stroke="rgba(0,212,184,0.4)" stroke-width="1.5"/>
+        <circle cx="240" cy="210" r="8" fill="#00d4b8" opacity="0.8"/>
+        <!-- Signal lines -->
+        <line x1="60" y1="210" x2="180" y2="210" stroke="rgba(0,212,184,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="300" y1="210" x2="420" y2="210" stroke="rgba(0,212,184,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="240" y1="30" x2="240" y2="182" stroke="rgba(0,212,184,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="240" y1="238" x2="240" y2="390" stroke="rgba(0,212,184,0.2)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- Wave path -->
+        <path d="M 40 300 Q 80 260 120 300 Q 160 340 200 300 Q 240 260 280 300 Q 320 340 360 300 Q 400 260 440 300" stroke="#00d4b8" stroke-width="2" fill="none" opacity="0.5">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite"
+            values="M 40 300 Q 80 260 120 300 Q 160 340 200 300 Q 240 260 280 300 Q 320 340 360 300 Q 400 260 440 300;
+                    M 40 300 Q 80 340 120 300 Q 160 260 200 300 Q 240 340 280 300 Q 320 260 360 300 Q 400 340 440 300;
+                    M 40 300 Q 80 260 120 300 Q 160 340 200 300 Q 240 260 280 300 Q 320 340 360 300 Q 400 260 440 300"/>
+        </path>
+        <!-- Orbiting dot -->
+        <circle r="5" fill="#f5a623" opacity="0.9">
+          <animateMotion dur="6s" repeatCount="indefinite" path="M 240 210 m -140 0 a 140 140 0 1 1 280 0 a 140 140 0 1 1 -280 0"/>
+        </circle>
+        <circle r="4" fill="#00d4b8" opacity="0.7">
+          <animateMotion dur="10s" repeatCount="indefinite" path="M 240 210 m -180 0 a 180 180 0 1 0 360 0 a 180 180 0 1 0 -360 0"/>
+        </circle>
+        <!-- Corner dots -->
+        <circle cx="80" cy="80" r="4" fill="rgba(0,212,184,0.3)"/>
+        <circle cx="400" cy="80" r="4" fill="rgba(245,166,35,0.3)"/>
+        <circle cx="80" cy="340" r="4" fill="rgba(245,166,35,0.3)"/>
+        <circle cx="400" cy="340" r="4" fill="rgba(0,212,184,0.3)"/>
+      </svg>
+
+      <div class="stat-float reveal delay-1">
+        <div class="sfn">164+</div>
+        <div class="sfl">Research Citations</div>
+      </div>
+      <div class="stat-float reveal delay-2">
+        <div class="sfn amber">2025</div>
+        <div class="sfl">IEEE + 5 MDPI Papers</div>
+      </div>
+      <div class="stat-float reveal delay-3">
+        <div class="sfn">H-5</div>
+        <div class="sfl">H-Index · Google Scholar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll band -->
+  <div class="hero-scrollband reveal">
+    <div class="scrollband-item">
+      <div class="scrollband-icon">🏛️</div>
+      <div class="scrollband-text">
+        <div class="sbt">NAAC Accredited</div>
+        <div class="sbs">AICTE Approved</div>
+      </div>
+    </div>
+    <div class="scrollband-item">
+      <div class="scrollband-icon">🎓</div>
+      <div class="scrollband-text">
+        <div class="sbt">RTU Affiliated</div>
+        <div class="sbs">B.Tech ECE · 4 Years</div>
+      </div>
+    </div>
+    <div class="scrollband-item">
+      <div class="scrollband-icon">🔬</div>
+      <div class="scrollband-text">
+        <div class="sbt">Active Research</div>
+        <div class="sbs">IEEE · MDPI · Springer</div>
+      </div>
+    </div>
+    <div class="scrollband-item">
+      <div class="scrollband-icon">🏆</div>
+      <div class="scrollband-text">
+        <div class="sbt">Best Paper Award</div>
+        <div class="sbs">RAiSE 2023 · MAHE Dubai</div>
+      </div>
+    </div>
+    <div class="scrollband-item">
+      <div class="scrollband-icon">🤝</div>
+      <div class="scrollband-text">
+        <div class="sbt">Global Collaborations</div>
+        <div class="sbs">Malaysia · Bangladesh · Italy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">🏆 Best Paper Award · RAiSE 2023 · MAHE Dubai <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">📄 IEEE Access Publication · Vol. 13 · Dec 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🤖 MDPI Automation · 3 Robotics Papers · 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🎙️ MDPI Signals · Bluetooth Audio Robotics · 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🌐 International Research Collaboration · UTeM Malaysia · JUNV Bangladesh <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🏛️ NAAC Accredited · AICTE Approved · RTU Affiliated <span class="ticker-sep">///</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">🏆 Best Paper Award · RAiSE 2023 · MAHE Dubai <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">📄 IEEE Access Publication · Vol. 13 · Dec 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🤖 MDPI Automation · 3 Robotics Papers · 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🎙️ MDPI Signals · Bluetooth Audio Robotics · 2025 <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🌐 International Research Collaboration · UTeM Malaysia · JUNV Bangladesh <span class="ticker-sep">///</span></span>
+    <span class="ticker-item">🏛️ NAAC Accredited · AICTE Approved · RTU Affiliated <span class="ticker-sep">///</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-light reveal">
+  <div class="eyebrow">Who We Are</div>
+  <div class="about-wrap">
+    <div class="about-text">
+      <h2 class="section-h">A Department Defined<br>by Depth &amp; Rigour</h2>
+      <p>The Department of Electronics and Communication Engineering at Poornima College of Engineering (PCE), Jaipur is a centre of academic excellence committed to producing technically skilled, research-oriented engineers. Established within the Poornima Group of institutions — one of Rajasthan's leading education groups — the department offers a comprehensive B.Tech programme affiliated to Rajasthan Technical University (RTU), Kota.</p>
+      <p>Our curriculum is carefully designed to blend classical ECE foundations with the most relevant contemporary technologies. Students are trained in analog &amp; digital electronics, signal processing, VLSI design, microprocessors, antenna systems, and embedded design — then extended into AI, quantum computing, IoT, and wireless intelligence. The department maintains strong linkages with AICTE-sponsored laboratories, international research partners, and an active Advisory Board that shapes curriculum relevance.</p>
+      <p>We are proud of a research culture that has produced publications in IEEE Access, MDPI Automation, MDPI Signals, Applied Physics A (Springer), International Journal of Hydrogen Energy (Elsevier), and Environmental Science &amp; Pollution Research. Our collaborations span institutions in Malaysia, Bangladesh, and Italy, reflecting a truly international academic character.</p>
+      <div class="kv-grid">
+        <div class="kv-item"><div class="kv-label">Affiliation</div><div class="kv-val">RTU, Kota</div></div>
+        <div class="kv-item amber"><div class="kv-label">Approval</div><div class="kv-val">AICTE, New Delhi</div></div>
+        <div class="kv-item"><div class="kv-label">Accreditation</div><div class="kv-val">NAAC</div></div>
+        <div class="kv-item amber"><div class="kv-label">Programme</div><div class="kv-val">B.Tech ECE · 4 Years</div></div>
+        <div class="kv-item"><div class="kv-label">IEEE Chapter</div><div class="kv-val">Student Branch Active</div></div>
+        <div class="kv-item amber"><div class="kv-label">IDEA Lab</div><div class="kv-val">AICTE Funded · ₹55 Lakh</div></div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="info-card">
+        <div class="info-card-head">🎯 Vision</div>
+        <div class="info-card-body">
+          <div class="info-row"><div class="dot"></div><span>Nationally recognised centre of excellence in ECE education and research</span></div>
+          <div class="info-row"><div class="dot"></div><span>Producing technically proficient, ethically grounded engineers and researchers</span></div>
+          <div class="info-row"><div class="dot"></div><span>Driving innovation in wireless systems, embedded intelligence, and quantum technologies</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head" style="color:var(--amber);background:rgba(245,166,35,0.06);border-bottom-color:rgba(245,166,35,0.15);">🚀 Mission</div>
+        <div class="info-card-body">
+          <div class="info-row"><div class="dot" style="background:var(--amber)"></div><span>Outcome-based education integrating cutting-edge research and industry practice</span></div>
+          <div class="info-row"><div class="dot" style="background:var(--amber)"></div><span>Foster industry-academia collaboration through DAB, internships, and live projects</span></div>
+          <div class="info-row"><div class="dot" style="background:var(--amber)"></div><span>Develop globally competent engineers with research acumen and innovation mindset</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head">📊 At a Glance</div>
+        <div class="info-card-body">
+          <div class="info-row"><div class="dot"></div><span><strong style="color:var(--teal)">164+</strong> Google Scholar citations · H-Index 5</span></div>
+          <div class="info-row"><div class="dot"></div><span><strong style="color:var(--teal)">10+</strong> peer-reviewed publications in 2024–25</span></div>
+          <div class="info-row"><div class="dot"></div><span><strong style="color:var(--teal)">8+</strong> specialized laboratories on campus</span></div>
+          <div class="info-row"><div class="dot"></div><span><strong style="color:var(--amber)">3</strong> countries of active research collaboration</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="signal-line"></div>
+
+<!-- PROGRAMS -->
+<section id="programs" reveal>
+  <div class="eyebrow">Academic Programmes</div>
+  <h2 class="section-h">What We Teach</h2>
+  <p class="section-sub">A rigorous four-year B.Tech ECE programme enriched with specialization tracks, certifications, and research-linked electives.</p>
+
+  <div class="prog-grid reveal">
+    <div class="prog-card">
+      <div class="prog-num">01</div>
+      <div class="prog-tag">Undergraduate · 4 Years · 60 Seats</div>
+      <h3>B.Tech Electronics &amp; Communication Engineering</h3>
+      <p>The flagship programme covering analog &amp; digital electronics, electromagnetic theory, microprocessors, signal processing, VLSI design, antenna systems, microwave engineering, and wireless communication. Mandatory internship in Year 3 and capstone project in Year 4.</p>
+      <div class="prog-chips">
+        <span class="chip">RTU Affiliated</span>
+        <span class="chip">AICTE Approved</span>
+        <span class="chip amber">60 Seats</span>
+        <span class="chip">Outcome-Based</span>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">02</div>
+      <div class="prog-tag">Elective Specialization</div>
+      <h3>Embedded Systems &amp; IoT</h3>
+      <p>Hands-on specialization in ESP32, Arduino, and Raspberry Pi platforms; sensor fusion; Bluetooth/Wi-Fi protocols; RTOS; cloud connectivity; and intelligent IoT system design. Directly linked to active faculty research published in MDPI Automation and Signals journals.</p>
+      <div class="prog-chips">
+        <span class="chip">ESP32 / RPi</span>
+        <span class="chip">Bluetooth / WiFi</span>
+        <span class="chip amber">Published Research</span>
+        <span class="chip">Industry Projects</span>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">03</div>
+      <div class="prog-tag">Elective Specialization</div>
+      <h3>Antenna Design &amp; Wireless Communication</h3>
+      <p>Advanced coursework in microstrip patch antenna design, MIMO systems, OFDM, channel modelling for 5G/6G, RF circuits, and reconfigurable intelligent surfaces. Strong simulation component using HFSS, CST Microwave Studio, and ADS.</p>
+      <div class="prog-chips">
+        <span class="chip">HFSS / CST</span>
+        <span class="chip">5G / 6G</span>
+        <span class="chip amber">MIMO</span>
+        <span class="chip">RF Design</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="prog-grid reveal" style="margin-top:2px;">
+    <div class="prog-card">
+      <div class="prog-num">04</div>
+      <div class="prog-tag">Emerging Domain</div>
+      <h3>AI, Quantum Computing &amp; Intelligent Electronics</h3>
+      <p>Cross-disciplinary coursework bridging ECE with quantum machine learning, algebraic AI vulnerability analysis, neuromorphic hardware, and quantum-enhanced signal processing. Faculty actively publish in IEEE Access and targeting MDPI AI journal.</p>
+      <div class="prog-chips">
+        <span class="chip">Quantum ML</span>
+        <span class="chip">AI Security</span>
+        <span class="chip amber">IEEE Access</span>
+        <span class="chip">Cross-Disciplinary</span>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">05</div>
+      <div class="prog-tag">Skill Development</div>
+      <h3>Robotics, Control Systems &amp; Speech Interfaces</h3>
+      <p>Project-driven programme in robotic platform design, PID control theory, speech recognition for robot control, self-balancing systems using MPU6050/ESP32, and Bluetooth teleoperation. Department faculty have published 4 papers in this domain in 2025 alone.</p>
+      <div class="prog-chips">
+        <span class="chip">PID Control</span>
+        <span class="chip">Speech Recognition</span>
+        <span class="chip amber">4 Papers · 2025</span>
+        <span class="chip">Project-Based</span>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">06</div>
+      <div class="prog-tag">Certifications &amp; Upskilling</div>
+      <h3>NPTEL · AWS · MATLAB · Cadence Certifications</h3>
+      <p>Industry certification programmes via NPTEL, AICTE ATAL, AWS Academy, MathWorks MATLAB/Simulink, Cadence VLSI tools, and LabVIEW training — systematically integrated into curriculum to enhance employability and professional recognition.</p>
+      <div class="prog-chips">
+        <span class="chip">NPTEL</span>
+        <span class="chip">AWS Academy</span>
+        <span class="chip amber">MATLAB / Simulink</span>
+        <span class="chip">Cadence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOD MESSAGE -->
+<section id="hod" class="section-light reveal">
+  <div class="eyebrow">Department Leadership</div>
+  <div class="hod-wrap">
+    <div class="hod-card reveal">
+      <div class="hod-avatar">
+        <img src="sandeep-gupta.png" alt="Dr. Sandeep Gupta">
+      </div>
+      <div class="hod-name">Dr. Sandeep Gupta</div>
+      <div class="hod-role">Professor &amp; Head · ECE</div>
+      <div class="hod-quals">PhD (Nanoscience &amp; Nanotechnology)<br>MBA · Politecnico di Milano, Italy<br>M.Tech (Nanotechnology) · B.Tech (ECE)</div>
+      <div class="badge-stack">
+        <div class="badge-item">⚡ IEEE Senior Member</div>
+        <div class="badge-item">📖 164+ Citations · H-Index 5</div>
+        <div class="badge-item amber">🏭 E&amp;Y · Accenture · TATA CMC</div>
+        <div class="badge-item">🌍 Research in Italy, Malaysia, Bangladesh</div>
+        <div class="badge-item amber">📚 3 Active Book Projects</div>
+      </div>
+    </div>
+
+    <div class="hod-message reveal delay-2">
+      <blockquote>
+        "Electronics is the language of our age — and communication is its voice."
+      </blockquote>
+      <p>Welcome to the Department of Electronics and Communication Engineering at Poornima College of Engineering, Jaipur. It is both my privilege and my responsibility to lead a department that stands at the convergence of classical engineering rigour and the most exciting frontiers of modern technology.</p>
+      <p>At ECE-PCE, we have always believed that true engineering education transcends textbooks and examinations. We prepare our students to be problem solvers, innovators, and responsible professionals. Whether designing next-generation wireless communication networks, developing intelligent embedded systems, exploring quantum machine learning, or building AI-powered robotic platforms — our students are trained to excel in every domain.</p>
+      <p>Our faculty are not just educators — they are active researchers publishing in IEEE, MDPI, Springer, and Elsevier journals, bringing the very frontiers of knowledge into the classroom. Through the Department Advisory Board, strong industry partnerships, and international collaborations spanning Malaysia, Bangladesh, and Italy, we ensure our graduates are globally competitive and locally relevant.</p>
+      <p>I warmly invite prospective students, research scholars, and industry partners to engage with us. Together, we build the future.</p>
+      <div class="metric-row">
+        <div><div class="metric-n">164+</div><div class="metric-l">Citations</div></div>
+        <div><div class="metric-n">10+</div><div class="metric-l">2025 Papers</div></div>
+        <div><div class="metric-n amber">5</div><div class="metric-l">H-Index</div></div>
+        <div><div class="metric-n">3</div><div class="metric-l">Books</div></div>
+        <div><div class="metric-n amber">15+</div><div class="metric-l">Yrs Exp.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="section-raised reveal">
+  <div class="eyebrow">Our People</div>
+  <h2 class="section-h">Faculty &amp; Staff</h2>
+  <p class="section-sub">A team of experienced academics, active researchers, and dedicated technical staff committed to student success and research excellence.</p>
+
+  <!-- Professors -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+      <span style="display:block;width:24px;height:1px;background:var(--amber);"></span>Professors
+    </div>
+    <div class="faculty-grid">
+
+
+      <!-- Dr. Shuchi Dave -->
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig prof">Professor</div>
+        <div class="fc-name">Dr. Shuchi Dave</div>
+        <div class="fc-email"><a href="mailto:shuchi.dave@poornima.org">shuchi.dave@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag amber">Applied Mathematics</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Associate Professors -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+      <span style="display:block;width:24px;height:1px;background:var(--teal);"></span>Associate Professors
+    </div>
+    <div class="faculty-grid">
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig assoc">Associate Professor</div>
+        <div class="fc-name">Dr. Meetu Nag</div>
+        <div class="fc-email"><a href="mailto:meetu.nag@poornima.org">meetu.nag@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag teal">MEMS Design</span>
+          <span class="fc-tag teal">Micro/Nano Sensors</span>
+          <span class="fc-tag teal">Materials Science</span>
+          <span class="fc-tag blue">Mechatronics</span>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig assoc">Associate Professor</div>
+        <div class="fc-name">Dr. Nitesh Mudgal</div>
+        <div class="fc-email"><a href="mailto:nitesh.mudgal@poornima.org">nitesh.mudgal@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag teal">Optical Communication</span>
+          <span class="fc-tag teal">Surface Plasmon Resonance</span>
+          <span class="fc-tag blue">Sensing</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Assistant Professors -->
+  <div style="margin-bottom:12px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:#a78bfa;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+      <span style="display:block;width:24px;height:1px;background:#a78bfa;"></span>Assistant Professors
+    </div>
+    <div class="faculty-grid">
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig asst">Assistant Professor</div>
+        <div class="fc-name">Mr. Durgesh Kumar</div>
+        <div class="fc-email"><a href="mailto:durgesh.kumar@poornima.org">durgesh.kumar@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag purp">Optical Access Networks</span>
+          <span class="fc-tag purp">Free Space Optical Comm.</span>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig asst">Assistant Professor</div>
+        <div class="fc-name">Mr. Mukesh Chand</div>
+        <div class="fc-email"><a href="mailto:mukeshchand19@poornima.org">mukeshchand19@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag purp">IoT</span>
+          <span class="fc-tag purp">Embedded Systems</span>
+          <span class="fc-tag purp">AI-ML</span>
+          <span class="fc-tag blue">Image Processing</span>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig asst">Assistant Professor</div>
+        <div class="fc-name">Dr. Surbhi Singh</div>
+        <div class="fc-email"><a href="mailto:surbhi.singh@poornima.org">surbhi.singh@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag purp">Nanoelectronics</span>
+          <span class="fc-tag purp">Hybrid Nano Materials</span>
+          <span class="fc-tag blue">Supercapacitors</span>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="fc-avatar">🎓</div>
+        <div class="fc-desig asst">Assistant Professor</div>
+        <div class="fc-name">Dr. Shweta Mittal</div>
+        <div class="fc-email"><a href="mailto:shweta.mittal@poornima.org">shweta.mittal@poornima.org</a></div>
+        <div class="fc-tags">
+          <span class="fc-tag purp">Photonics</span>
+          <span class="fc-tag purp">Surface Plasmon Resonance</span>
+          <span class="fc-tag blue">Sensing</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Technical Staff -->
+  <div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--slate);margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+      <span style="display:block;width:24px;height:1px;background:var(--slate);"></span>Technical Staff
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-ico">🎓</div>
+        <div>
+          <div class="staff-name">Mr. Suresh Lohar</div>
+          <div class="staff-role">Technical Assistant</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal2);margin-top:3px;"><a href="mailto:sklohar@poornima.org" style="color:inherit;text-decoration:none;">sklohar@poornima.org</a></div>
+        </div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-ico">🎓</div>
+        <div>
+          <div class="staff-name">Ms. Rajshree Pareek</div>
+          <div class="staff-role">Technical Assistant</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal2);margin-top:3px;"><a href="mailto:rajshree.pareek@poornima.org" style="color:inherit;text-decoration:none;">rajshree.pareek@poornima.org</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="reveal">
+  <div class="eyebrow">Research &amp; Innovation</div>
+  <h2 class="section-h">Active Research Domains</h2>
+  <p class="section-sub">Interdisciplinary research spanning quantum AI, robotics, nanotechnology, antenna systems, and biomedical intelligence — with publications in Tier-1 journals worldwide.</p>
+
+  <div class="research-grid">
+    <div class="res-card reveal">
+      <span class="res-icon">⚛️</span>
+      <h3>Quantum Machine Learning &amp; AI Architectures</h3>
+      <p>Quantum-enhanced neural networks, algebraic vulnerability analysis of AI systems (transformer architectures, ResNets, ViTs), quantum multimodal fusion for cancer diagnosis, and quantum consciousness bio-fractal networks.</p>
+      <div class="res-pub">IEEE Access 2025 · MDPI AI (under review) · AIP 2025</div>
+    </div>
+    <div class="res-card reveal delay-1">
+      <span class="res-icon">🤖</span>
+      <h3>Robotics, IoT &amp; Embedded Intelligence</h3>
+      <p>ESP32-based self-balancing robots (MPU6050/PID), quadruped spider terrain mapping platforms, speech-controlled mobile robots, real-time Bluetooth audio acquisition in robotics, and smart climate monitoring bots.</p>
+      <div class="res-pub">MDPI Automation 6(3) 2025 · MDPI Automation 6(4) 2025 · MDPI Signals 6(3) 2025</div>
+    </div>
+    <div class="res-card reveal delay-2">
+      <span class="res-icon">📡</span>
+      <h3>Antenna Design &amp; Wireless Systems</h3>
+      <p>Microstrip patch antenna design, wideband/multiband antennas, MIMO systems, 5G/6G channel modelling, reconfigurable intelligent surfaces, RF circuit design, and wireless sensor network architectures.</p>
+      <div class="res-pub">Conference Papers · MDPI · IEEE (ongoing)</div>
+    </div>
+    <div class="res-card reveal">
+      <span class="res-icon">🔬</span>
+      <h3>Nanotechnology &amp; Electrochemical Sensors</h3>
+      <p>Bi₂O₃ and Na₃BiO₄ nanostructures for Hg²⁺, Pb²⁺ heavy metal detection; CO₂ gas sensing; EGFET pH sensors; hydrogen evolution reaction on bismuth nanohexagons; and electrochemical biosensors for healthcare.</p>
+      <div class="res-pub">Applied Physics A (Springer) · Int. J. Hydrogen Energy (Elsevier) · Env. Sci. Pollution Research</div>
+    </div>
+    <div class="res-card reveal delay-1">
+      <span class="res-icon">🏥</span>
+      <h3>Biomedical AI &amp; Signal Processing</h3>
+      <p>Transformer-based ICU transfer prediction, quantum neural signal processing for brain-computer interfaces, multimodal AI fusion for cancer diagnosis, and AI-powered clinical time-series analytics.</p>
+      <div class="res-pub">Under review · IEEE/MDPI Biomedical Journals 2025</div>
+    </div>
+    <div class="res-card reveal delay-2">
+      <span class="res-icon">🧩</span>
+      <h3>VLSI, FPGA &amp; Digital System Design</h3>
+      <p>FPGA-based hardware accelerators, ASIC design methodologies using Cadence/Mentor tools, digital filter design, hardware implementation of AI inference engines, and low-power digital circuit design for edge computing.</p>
+      <div class="res-pub">AICTE MODROB Lab · Ongoing Student Projects · RTU Curriculum</div>
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs" class="section-raised reveal">
+  <div class="eyebrow">Infrastructure</div>
+  <h2 class="section-h">Laboratories &amp; Facilities</h2>
+  <p class="section-sub">State-of-the-art labs supporting hands-on learning, applied research, and industry-grade prototyping — several funded by AICTE grants.</p>
+
+  <div class="labs-wrap">
+    <div class="lab-card reveal">
+      <span class="lab-ico">⚡</span>
+      <h3>Electronics Circuits Lab</h3>
+      <p>Analog &amp; digital circuit design, oscilloscopes, function generators, component testing, and PCB prototyping. Foundation lab for all ECE students.</p>
+      <span class="lab-tag">Core Lab</span>
+    </div>
+    <div class="lab-card reveal delay-1">
+      <span class="lab-ico">📻</span>
+      <h3>Communication Systems Lab</h3>
+      <p>Modulation trainers (AM/FM/PCM/QPSK), spectrum analyzers, digital comms kits, RF signal generators, and antenna measurement setup.</p>
+      <span class="lab-tag">RF / Comms</span>
+    </div>
+    <div class="lab-card reveal delay-2">
+      <span class="lab-ico">🤖</span>
+      <h3>Embedded Systems &amp; Robotics Lab</h3>
+      <p>ESP32, Arduino, Raspberry Pi, servo motors, ultrasonic sensors, IMUs, Bluetooth/Wi-Fi modules, chassis kits for IoT and robotics projects.</p>
+      <span class="lab-tag">Research-Active</span>
+    </div>
+    <div class="lab-card reveal delay-3">
+      <span class="lab-ico">🧠</span>
+      <h3>Deep Learning &amp; AI Lab</h3>
+      <p>GPU-enabled workstations for deep learning, computer vision, and AI model training. Established under AICTE MODROB scheme.</p>
+      <span class="lab-tag">AICTE Funded</span>
+    </div>
+    <div class="lab-card reveal">
+      <span class="lab-ico">💾</span>
+      <h3>VLSI &amp; Digital Design Lab</h3>
+      <p>FPGA boards (Xilinx Artix/Spartan, Altera DE2), Cadence/Mentor EDA tools, HDL simulation, and hardware verification environments.</p>
+      <span class="lab-tag">FPGA / EDA</span>
+    </div>
+    <div class="lab-card reveal delay-1">
+      <span class="lab-ico">📡</span>
+      <h3>Antenna &amp; Microwave Lab</h3>
+      <p>VNA, horn antennas, patch antenna fabrication, microwave benches, HFSS and CST Microwave Studio for antenna simulation and testing.</p>
+      <span class="lab-tag">RF / Antenna</span>
+    </div>
+    <div class="lab-card reveal delay-2">
+      <span class="lab-ico">📊</span>
+      <h3>Digital Signal Processing Lab</h3>
+      <p>MATLAB/Simulink workstations, TI DSP development kits, LabVIEW real-time acquisition, FFT analysis, and digital filter design.</p>
+      <span class="lab-tag">DSP / MATLAB</span>
+    </div>
+    <div class="lab-card reveal delay-3">
+      <span class="lab-ico">💡</span>
+      <h3>AICTE IDEA Lab</h3>
+      <p>Innovation &amp; design lab (₹55 Lakh AICTE grant) for interdisciplinary prototyping, 3D printing, product innovation, and startup ideation.</p>
+      <span class="lab-tag amber">₹55 Lakh Grant</span>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" class="reveal">
+  <div class="eyebrow">Research Output</div>
+  <h2 class="section-h">Selected Publications · 2018–2025</h2>
+  <p class="section-sub">Peer-reviewed publications across IEEE, MDPI, Springer, and Elsevier — spanning quantum AI, robotics, nanotechnology, and wireless systems.</p>
+
+  <table class="pub-table reveal">
+    <thead>
+      <tr>
+        <th style="width:60px">Year</th>
+        <th style="width:120px">Journal</th>
+        <th>Title &amp; Authors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="pub-year-text">2025</div></td>
+        <td><span class="pub-journal-badge badge-ieee">IEEE Access</span></td>
+        <td>
+          <div class="pub-title-text">Breaking Neural Networks Through Algebraic Lens: A Preliminary Analysis of Mathematical Vulnerabilities in AI Architectures</div>
+          <div class="pub-authors-text">Gupta S, Kanwer B, Dadheech P, Srivastava S · Vol. 13, pp. 210812–210827 · DOI: 10.1109/ACCESS.2025.3643516</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2025</div></td>
+        <td><span class="pub-journal-badge badge-mdpi">MDPI Automation</span></td>
+        <td>
+          <div class="pub-title-text">Intelligent Terrain Mapping with a Quadruped Spider Robot: A Bluetooth-Enabled Mobile Platform for Environmental Reconnaissance</div>
+          <div class="pub-authors-text">Gupta S, Kaiser S, Ray K · Automation 6(4), 50 · DOI: 10.3390/automation6040050</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2025</div></td>
+        <td><span class="pub-journal-badge badge-mdpi">MDPI Automation</span></td>
+        <td>
+          <div class="pub-title-text">Self-Balancing Mobile Robot with Bluetooth Control: Design, Implementation, and Performance Analysis</div>
+          <div class="pub-authors-text">Gupta S, Ray K, Kaiser S · Automation 6(3), 42 · DOI: 10.3390/automation6030042</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2025</div></td>
+        <td><span class="pub-journal-badge badge-mdpi">MDPI Automation</span></td>
+        <td>
+          <div class="pub-title-text">Speech Recognition-Based Wireless Control System for Mobile Robotics: Design, Implementation, and Analysis</div>
+          <div class="pub-authors-text">Gupta S, Mamodiya U, Al-Gburi A J A · Automation 6(3), 25 · DOI: 10.3390/automation6030025</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2025</div></td>
+        <td><span class="pub-journal-badge badge-mdpi">MDPI Signals</span></td>
+        <td>
+          <div class="pub-title-text">A Framework for Bluetooth-Based Real-Time Audio Data Acquisition in Mobile Robotics</div>
+          <div class="pub-authors-text">Gupta S, Mamodiya U, Hossain A K M Z, Al-Gburi A J A · Signals 6(3), 31 · DOI: 10.3390/signals6030031</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2023</div></td>
+        <td><span class="pub-journal-badge badge-mdpi">MDPI Eng. Proc. <br><span class="pub-journal-badge badge-award" style="margin-top:4px;display:inline-block">🏆 Best Paper</span></span></td>
+        <td>
+          <div class="pub-title-text">Electrochemical Sensor for Ultra-Sensitive Detection of Lead (II) Ions Using Bismuth-Based Nanostructures</div>
+          <div class="pub-authors-text">Gupta S et al. · Engineering Proceedings 59(1), 108 · RAiSE-2023, MAHE Dubai</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2023</div></td>
+        <td><span class="pub-journal-badge badge-springer">Springer</span></td>
+        <td>
+          <div class="pub-title-text">CO₂ Gas Sensing Properties of Na₃BiO₄-Bi₂O₃ Nanostructures</div>
+          <div class="pub-authors-text">Gupta S et al. · Environmental Science and Pollution Research 30(28), 71933–71939 · 6 Citations</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2020</div></td>
+        <td><span class="pub-journal-badge badge-elsevier">Elsevier</span></td>
+        <td>
+          <div class="pub-title-text">Hydrogen Ion Sensing Characteristics of EGFET pH Sensor Using Bi₂O₃ as Sensing Material</div>
+          <div class="pub-authors-text">Gupta S et al. · International Journal of Hydrogen Energy 45(37), 18743–18751 · 41 Citations</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2018</div></td>
+        <td><span class="pub-journal-badge badge-springer">Springer</span></td>
+        <td>
+          <div class="pub-title-text">Electrochemical Sensor for Mercury (II) Ion Detection Using Nanostructured Bismuth Hexagons</div>
+          <div class="pub-authors-text">Gupta S et al. · Applied Physics A 124(11), 737 · 44 Citations</div>
+        </td>
+      </tr>
+      <tr>
+        <td><div class="pub-year-text">2018</div></td>
+        <td><span class="pub-journal-badge badge-elsevier">Elsevier</span></td>
+        <td>
+          <div class="pub-title-text">Electrochemical Hydrogen Evolution on Bismuth Nano Hexagonal Structures in Acidic Media</div>
+          <div class="pub-authors-text">Gupta S et al. · International Journal of Hydrogen Energy 43(47), 21642–21648 · 15 Citations</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:32px; text-align:center;">
+    <a href="https://scholar.google.com/citations?hl=en&user=y_5AXqUAAAAJ&sortby=pubdate" target="_blank" class="btn-teal">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      View All on Google Scholar
+    </a>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section-light reveal">
+  <div class="eyebrow">News &amp; Events</div>
+  <h2 class="section-h">Department Highlights</h2>
+  <p class="section-sub">Recent milestones, publications, and achievements from the ECE Department at PCE.</p>
+
+  <div class="news-grid">
+    <div class="news-main reveal">
+      <div class="news-main-img">📡</div>
+      <div class="news-main-body">
+        <div class="news-date-tag">December 2025 · IEEE Access · Vol. 13</div>
+        <h3>IEEE Access Publication on AI Vulnerability Analysis</h3>
+        <p>Department faculty published groundbreaking research on algebraic vulnerabilities in neural network architectures — including Vision Transformers (ViTs), BERT-based models, and ResNets — in IEEE Access, Vol. 13, pp. 210812–210827. The paper demonstrates attack success rates of 52–78% on individual network components, establishing theoretical bounds through rigorous mathematical analysis. DOI: 10.1109/ACCESS.2025.3643516.</p>
+      </div>
+    </div>
+
+    <div class="news-stack">
+      <div class="news-item reveal delay-1">
+        <div class="news-date-tag">Oct 2023 · MAHE Dubai</div>
+        <h4>🏆 Best Paper Award · RAiSE-2023</h4>
+        <p>Department faculty received the Best Paper Award at the International Conference on Recent Advances in Science &amp; Engineering (RAiSE-2023) held at Manipal Academy of Higher Education, Dubai.</p>
+      </div>
+      <div class="news-item reveal delay-3">
+        <div class="news-date-tag">2025 · MDPI Open Access</div>
+        <h4>4 New Robotics Papers Published</h4>
+        <p>Four open-access papers on ESP32 robotics systems — quadruped terrain mapping, self-balancing robot, speech recognition control, and Bluetooth audio acquisition — published in MDPI Automation and Signals journals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="eyebrow">Get in Touch</div>
+  <h2 class="section-h">Contact the Department</h2>
+  <p class="section-sub">For admissions enquiries, research collaborations, industry partnerships, or any academic matters — we welcome your reach.</p>
+
+  <div class="contact-grid">
+    <div class="contact-panel reveal">
+      <h3>Department Office</h3>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">👨‍💼</div>
+        <div>
+          <div class="cinfo-label">Head of Department</div>
+          <div class="cinfo-val">Prof. (Dr.) Sandeep Gupta<br><span style="font-size:0.82rem;color:var(--slate);">IEEE Senior Member · PhD · MBA (POLIMI)</span></div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📧</div>
+        <div>
+          <div class="cinfo-label">Email</div>
+          <div class="cinfo-val"><a href="mailto:hodec.pce@poornima.org">hodec.pce@poornima.org</a></div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📱</div>
+        <div>
+          <div class="cinfo-label">Phone</div>
+          <div class="cinfo-val">+91-98874-48137</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🕐</div>
+        <div>
+          <div class="cinfo-label">Office Hours</div>
+          <div class="cinfo-val">Monday – Friday · 9:00 AM – 5:00 PM IST</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🔬</div>
+        <div>
+          <div class="cinfo-label">Research Collaboration</div>
+          <div class="cinfo-val">Open to joint research, PhD co-supervision, industry consulting &amp; international partnerships</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-panel reveal delay-1">
+      <h3>College Address</h3>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <div class="cinfo-label">Address</div>
+          <div class="cinfo-val">Poornima College of Engineering (PCE)<br>IS-2027–2031, Ramchandrapura<br>Sitapura Extension, Jaipur – 303905<br>Rajasthan, India</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🌐</div>
+        <div>
+          <div class="cinfo-label">Website</div>
+          <div class="cinfo-val"><a href="https://pce.poornima.org" target="_blank">pce.poornima.org</a></div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🎓</div>
+        <div>
+          <div class="cinfo-label">Affiliated University</div>
+          <div class="cinfo-val">Rajasthan Technical University (RTU), Kota</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📊</div>
+        <div>
+          <div class="cinfo-label">Google Scholar</div>
+          <div class="cinfo-val"><a href="https://scholar.google.com/citations?hl=en&user=y_5AXqUAAAAJ&sortby=pubdate" target="_blank">View Research Profile →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="pce_logo.png" alt="Poornima College of Engineering" style="height:44px;width:auto;object-fit:contain;margin-bottom:14px;filter:brightness(1.05);">
+      <div class="fbrand-sub" style="margin-top:4px;">Department of Electronics &amp; Communication Engineering</div>
+      <p>Committed to engineering excellence, active research, and developing globally competent professionals in Electronics and Communication Engineering since our founding.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Department</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Academic Programmes</a></li>
+        <li><a href="#hod">HOD Message</a></li>
+        <li><a href="#faculty">Faculty &amp; Staff</a></li>
+        <li><a href="#labs">Laboratories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Research</h4>
+      <ul>
+        <li><a href="#research">Research Domains</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="https://scholar.google.com/citations?hl=en&user=y_5AXqUAAAAJ" target="_blank">Google Scholar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Accreditations</h4>
+      <ul>
+        <li><a href="#">AICTE Approved</a></li>
+        <li><a href="#">NAAC Accredited</a></li>
+        <li><a href="#">RTU Affiliated</a></li>
+        <li><a href="#">IEEE Student Chapter</a></li>
+        <li><a href="#">AICTE IDEA Lab</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Department of ECE, Poornima College of Engineering, Jaipur, Rajasthan, India</span>
+    <span>Research · Innovation · Excellence</span>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('shown');
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// Smooth scroll nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
